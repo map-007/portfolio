@@ -1,65 +1,84 @@
-import Image from "next/image";
+import Link from "next/link";
+
+import { PageShell } from "./components/page-shell";
+
+const pageLinks = [
+  {
+    href: "/about",
+    label: "About",
+    text: "A personal summary, design mindset, and core strengths.",
+  },
+  {
+    href: "/experience",
+    label: "Experience",
+    text: "A cleaner timeline view for roles and collaboration.",
+  },
+  {
+    href: "/projects",
+    label: "Projects",
+    text: "A focused space to highlight selected work and outcomes.",
+  },
+  {
+    href: "/contact",
+    label: "Contact",
+    text: "A direct page for availability, email, and inquiries.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <PageShell>
+      <section className="grid w-full gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+        <div className="space-y-8">
+          <div className="inline-flex rounded-full border border-white/60 bg-white/50 px-4 py-2 text-sm text-slate-700 shadow-lg shadow-slate-200/40 backdrop-blur-md dark:border-white/15 dark:bg-white/10 dark:text-slate-200 dark:shadow-slate-950/30">
+            Frontend developer with a focus on motion and clean UI
+          </div>
+
+          <div className="space-y-5">
+            <h1 className="max-w-3xl text-5xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-6xl">
+              A multi-page portfolio with space for your story, work, and next
+              opportunity.
+            </h1>
+            <p className="max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-300">
+              Explore separate pages for your background, experience, projects,
+              and contact details. This structure makes your portfolio easier
+              to navigate and easier to grow.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-4 sm:flex-row">
+            <Link
+              href="/projects"
+              className="rounded-full bg-slate-950 px-6 py-3 text-center text-sm font-medium text-white transition hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              View Projects
+            </Link>
+            <Link
+              href="/contact"
+              className="rounded-full border border-slate-200/80 bg-white/65 px-6 py-3 text-center text-sm font-medium text-slate-900 backdrop-blur-md transition hover:bg-white dark:border-white/15 dark:bg-white/10 dark:text-white dark:hover:bg-white/15"
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              Contact Me
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          {pageLinks.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="rounded-3xl border border-white/60 bg-white/45 p-5 backdrop-blur-xl transition duration-200 hover:border-white/80 hover:bg-white/60 dark:border-white/10 dark:bg-white/5 dark:hover:border-white/15 dark:hover:bg-white/10"
+            >
+              <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                {item.label}
+              </p>
+              <p className="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">
+                {item.text}
+              </p>
+            </Link>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+    </PageShell>
   );
 }
